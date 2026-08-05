@@ -1,0 +1,12 @@
+# 全书纯文本与原始 PDF 属受版权保护的完整作品，不随仓库分发
+_source/
+*.pdf
+*.epub
+*.mobi
+
+# 杂项
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/

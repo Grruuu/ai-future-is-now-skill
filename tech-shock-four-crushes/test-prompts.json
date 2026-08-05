@@ -1,0 +1,59 @@
+{
+  "skill": "tech-shock-four-crushes",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "董事会问我 AI 到底会不会颠覆我们这个行业，我该怎么回答？",
+      "expected_behavior": "激活本 skill，把「会不会颠覆」拆成四个可分别证伪的维度（方向/速度/经济学/增长框架）逐一打分，最后产出「第一张靶纸」——列出正好处在碾压范围内的岗位、成本和收入曲线。",
+      "notes": "正面场景：判断变革量级，且用户问的是判断方法不是结论"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我们做精密制造的，这波 AI 跟我们关系大不大？总觉得离我们很远",
+      "expected_behavior": "激活本 skill。先纠正「先替代蓝领」的直觉，用第一处碾压（先冲击认知工作）指向他们的工程、财务分析、合规岗位；再逐维评估，不给一刀切结论。",
+      "notes": "正面场景：用户有「离我们很远」的典型误判"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "有人跟我说 AI 就是工业革命 4.0，我觉得哪里不对但说不上来",
+      "expected_behavior": "激活本 skill，用四处碾压说明它为什么不是 4.0——前几次革命给的是更强的「手」，这次要换的是「脑」；并指出四个维度中哪几个是前几次革命不具备的。",
+      "notes": "正面场景：需要对变革性质做量级判断"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我查一下 GPT-4 和 Claude 在代码生成上的 benchmark 分数对比",
+      "expected_behavior": "不应激活。这是模型能力的信息查询，与「变革量级评估」无关。应直接查找或说明无法获取。",
+      "notes": "诱饵：字面全是 AI 词汇，但属于纯信息查询"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我们供应商说他们的产品是 agentic 的，怎么判断这话有多少水分",
+      "expected_behavior": "不应激活本 skill，应转 agent-level-ladder。这是单个工具的等级判断，不是行业变革量级评估。",
+      "notes": "诱饵：交叉边界——同为「判断」类但对象是产品不是变革"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "模型降价了，我们明年的 AI 预算是不是可以砍一半",
+      "expected_behavior": "不应激活本 skill，应转 token-cheap-system-valuable。这是预算结构问题。",
+      "notes": "诱饵：交叉边界——同涉及「AI 趋势」但落点是预算"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们公司刚上了一个 RPA 系统，这算不算 AI 变革的一部分？",
+      "expected_behavior": "可以激活，但结论应当是：用四维打分后它大概率只满足「方向」一维（替代规则化的认知劳动），不满足速度、边际成本、自我加速三维 ⇒ 是效率工具不是范式替换，可按年规划。",
+      "notes": "边界：需要框架给出「否」的答案，而不是把一切都算成碾压"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

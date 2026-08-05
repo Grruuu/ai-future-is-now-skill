@@ -1,0 +1,59 @@
+{
+  "skill": "agent-level-ladder",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "供应商一直说他们这个是 agent，不是 copilot，我怎么验证？",
+      "expected_behavior": "激活本 skill。给出宏观目标测试法：给一个不指定步骤的目标，看它是否要求逐节点确认；再查工具调用/任务规划/自主纠错三项是否齐备。",
+      "notes": "正面场景：采购验证"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我们买了十几个 AI 工具，一年下来到处都在用 AI，业务却没什么变化",
+      "expected_behavior": "激活本 skill，用四级阶梯回量这批工具，大概率停在第二、三级之间；并指出「被包装成第四级出售」是全书点名的采购陷阱。",
+      "notes": "正面场景：事后盘点"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么这个 AI 助手每一步都要我点确认？这正常吗？",
+      "expected_behavior": "激活本 skill。这是撞上了第三级的天花板——副驾驶型 AI 的方向盘始终在你手里，这是设计如此不是缺陷。",
+      "notes": "正面场景：使用中的困惑，本质是等级问题"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我调一下这个 agent 的 system prompt，让它别老是重复自我介绍",
+      "expected_behavior": "不应激活。这是提示词优化，与等级判断无关。",
+      "notes": "诱饵：含 agent 一词但属于用法调整"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我们的智能体接了 CRM 但答的客户状态老是错，怎么排查？",
+      "expected_behavior": "不应激活本 skill，应转 agent-four-components。已在使用中的故障定位，不是分级。",
+      "notes": "诱饵：交叉边界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "这个 AI 项目值不值得继续投？",
+      "expected_behavior": "不应激活本 skill，应转 earnings-call-test。等级高不代表能改财报。",
+      "notes": "诱饵：交叉边界——都涉及「值不值」但判据完全不同"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们做资金划转的系统，要不要升级到能自主执行的第四级？",
+      "expected_behavior": "可以激活，但结论必须是否定或有条件的：在高风险、强监管、要求人工签核的流程里，第三级的逐节点确认是必需的合规设计，不是缺陷。等级不是越高越好。",
+      "notes": "边界：框架必须能给出「不该升级」的答案"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

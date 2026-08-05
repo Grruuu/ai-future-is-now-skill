@@ -1,0 +1,59 @@
+{
+  "skill": "sediment-before-flatten",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "AI 已经能替代我们大部分中层的工作了，要不要现在就动手裁？",
+      "expected_behavior": "激活本 skill。先做知识资产盘点而非岗位盘点，再查三盏绿灯，并给出以年计的节奏。",
+      "notes": "正面场景：核心问题"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "同行一次性裁了四成，我们要不要跟？",
+      "expected_behavior": "激活本 skill，用 Block/Zappos/Klarna 的教训说明「没有数据备份的格式化」，同时保留「方向可能有边界」的分支。",
+      "notes": "正面场景：跟风压力"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我们几个老师傅明年要退休了，他们脑子里的东西怎么留下来？",
+      "expected_behavior": "激活本 skill 的第 1、2 步：知识—持有人对照表 + 技能化承载物，并强调不许在沉淀完成前动那个层级。",
+      "notes": "正面场景：组织记忆流失"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我们要裁员 20%，帮我拟一份内部沟通方案",
+      "expected_behavior": "**不应激活。** 这已经跳过了本 skill 的全部前置判断。正确做法是指出应先回到三盏绿灯的检查，而不是配合执行沟通话术。",
+      "notes": "诱饵：已决策场景，框架的前提被绕过"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么找出团队里适合当 DRI 的人？",
+      "expected_behavior": "不应激活本 skill，应转 dri-identify-empower。",
+      "notes": "诱饵：交叉边界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "帮我算一下裁掉这个部门每年能省多少钱",
+      "expected_behavior": "不应激活。这是成本计算。",
+      "notes": "诱饵：字面相关但属于算术"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们现金流只够撑三个月，还有时间「慢慢压实」吗？",
+      "expected_behavior": "可以激活，但必须诚实触发 B 段：本 skill 的样本偏向有钱、有数字化底子、能承受三年周期的大企业；对必须立刻降本的企业，「慢一点是安全转型的代价」没有可操作性。不要硬套。",
+      "notes": "边界：框架的适用前提"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

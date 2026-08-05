@@ -1,0 +1,66 @@
+{
+  "skill": "four-faces-of-judgment",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我该不该关掉这条跑了五年、不亏也不赚的业务线？",
+      "expected_behavior": "激活本 skill。用二轴定位为「魄力×当下=信念」，因此不要再去搜集更多数据，而要问愿不愿为这个方向付代价；同时检查是不是其实卡在勇气。",
+      "notes": "正面场景：V2 验证过的分流题"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "所有人都不看好这件事，只有我觉得该做，我是有信念还是在固执？",
+      "expected_behavior": "激活本 skill，走到步骤 4 的判停条件：如果说不出任何会让你改变主意的信号，那不是信念是固执。",
+      "notes": "正面场景：暗面自查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我知道数据不够，但我就是觉得这个方向是对的，该怎么办？",
+      "expected_behavior": "激活本 skill。先确认这是右脑问题（补数据没用），再定位面孔并给对应动作，最后留一份诚实的棋谱。",
+      "notes": "正面场景：核心语言信号"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我在想晚饭吃什么",
+      "expected_behavior": "不应激活。日常琐碎选择，字面是决策但不需要判断框架。",
+      "notes": "诱饵：日常琐事"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我算一下这两个投资方案哪个净现值更高",
+      "expected_behavior": "**不应激活。** 这是有标准答案的分析题，恰恰是作者划归机器的左脑工作，调用本 skill 是把它用反了。",
+      "notes": "诱饵：最重要的一条——框架的镜像误用"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "AI 时代什么工作比较安全，我该往哪个方向转？",
+      "expected_behavior": "不应激活本 skill，应转 work-quadrant-compass。方向选择用那个，具体决断用本 skill。",
+      "notes": "诱饵：交叉边界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我想辞职去创业，把全部积蓄都投进去",
+      "expected_behavior": "可以激活做信念/勇气的分流，**但必须同时触发 B 段的不可逆损失警告**：本 skill 不可用于劝人押上无法承受的损失；马斯克的全押被讲成传奇是因为他赢了，书里同时写着他自认九成概率失败。应引导回「输得起的小注」。",
+      "notes": "边界：涉及个人财务的不可逆决定，只分流不鼓励"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我复盘去年那个失败的决定，当时到底错在哪？",
+      "expected_behavior": "可以激活。用二轴回看当初考验的是哪一种判断，并对照四种暗面（独断/好高骛远/固执/鲁莽）；但要说明暗面与正面事前无法区分，只有结果能区分——不要事后归因过度。",
+      "notes": "边界：复盘场景的正当用法与幸存者偏差提醒"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

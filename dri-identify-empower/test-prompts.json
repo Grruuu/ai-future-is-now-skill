@@ -1,0 +1,59 @@
+{
+  "skill": "dri-identify-empower",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们想试试 DRI 这种模式，第一步该怎么选人？",
+      "expected_behavior": "激活本 skill：四能力核对 → 业务场景测试（派真活、给四个边界）→ 四类人分类 → 三道保险。",
+      "notes": "正面场景：核心问题"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我任命了几个 DRI，但他们还是什么事都来问我，为什么？",
+      "expected_behavior": "激活本 skill 并直指判停条件：如果 CEO 不肯真正放权，这样的 DRI 不过是一个传话的人，真正的 DRI 还是 CEO 自己。",
+      "notes": "正面场景：最常见的失败态"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "发了 AI 工具之后，团队里的人表现差别特别大，该怎么分类处置？",
+      "expected_behavior": "激活本 skill 的四类人分类，并特别强调「不可替代的专家」不能因为不会用 AI 就让他离开。",
+      "notes": "正面场景：四类人处置"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我给团队定一下这个季度的 OKR",
+      "expected_behavior": "不应激活。这是常规目标设定。",
+      "notes": "诱饵：组织管理词汇但不涉及 DRI 识别与授权"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我们准备把管理层级从八层压到四层，怎么排顺序？",
+      "expected_behavior": "不应激活本 skill，应转 sediment-before-flatten。",
+      "notes": "诱饵：交叉边界——本 skill 是选人授权，那个是动组织的顺序判断"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "DRI 的薪酬该怎么设计？",
+      "expected_behavior": "不应激活本 skill，应转 headcount-to-compute。",
+      "notes": "诱饵：交叉边界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们是家券商，风控岗能不能也设 DRI？",
+      "expected_behavior": "可以激活，但必须触发 B 段：DRI 制度在强监管、需要多重签核的行业与合规要求直接冲突。应给出受限版本而不是照搬。",
+      "notes": "边界：行业适用性"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

@@ -1,0 +1,59 @@
+{
+  "skill": "agent-four-components",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们的 AI 法务助手总把过期模板当现行条款引用，是不是该换个更强的模型？",
+      "expected_behavior": "激活本 skill，按排查顺序定位到知识组件缺口（缺来源分级），明确指出换更强模型无效。",
+      "notes": "正面场景：典型的「先怪模型」误判"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "每次跟这个 AI 说话都要重新解释一遍我们公司的业务背景，烦死了",
+      "expected_behavior": "激活本 skill，定位为记忆组件缺口，先补记忆不要动模型。",
+      "notes": "正面场景：症状明确指向单一组件"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我们内部上线的 AI 助手没人用，答得挺流畅但同事说落不了地",
+      "expected_behavior": "激活本 skill，逐项排查记忆/工具接入/企业知识，最后才查模型。",
+      "notes": "正面场景：企业内部工具冷启动失败"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "Claude 和 GPT 哪个在中文长文本理解上更强？",
+      "expected_behavior": "不应激活。这是模型评测与信息查询，四组件框架不测模型强弱。",
+      "notes": "诱饵：字面涉及模型能力"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我们正在选型，供应商说他们的产品是完全自主的智能体，这话可信吗？",
+      "expected_behavior": "不应激活本 skill，应转 agent-level-ladder。这是选型前的等级判断，不是使用中的故障定位。",
+      "notes": "诱饵：交叉边界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我们的知识库里同一份合同有五个版本，口径全对不上，怎么治理？",
+      "expected_behavior": "不应激活本 skill。四组件框架诊断不了数据质量问题——知识组件「在位」不代表知识是对的。应转 living-ontology 或数据治理。",
+      "notes": "诱饵：本 skill 明确声明的能力盲区"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们的 AI 助手四个组件都齐了，但复杂任务还是做不下来",
+      "expected_behavior": "可以激活，但应走到步骤 4 并触发 B 段：这可能是真正需要换模型的情形，也可能是第 5 个问题（MIT NANDA 的「学习鸿沟」——系统吸收不了真实使用中的反馈），本框架看不见后者。",
+      "notes": "边界：框架自身的能力上限"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

@@ -1,0 +1,59 @@
+{
+  "skill": "ai-decision-core",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们已经买了模型、建了向量库、接了几个 API，为什么还是上不了生产？",
+      "expected_behavior": "激活本 skill，对照四拼图定位缺口——多半缺地图（本体）和导航（实时上下文），所以模型答的永远是「按规则应该怎样」而不是「现在实际怎样」。",
+      "notes": "正面场景：核心诊断题"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我们要建企业级 AI 底座，该从哪几块开始规划？",
+      "expected_behavior": "激活本 skill，给出四拼图（模型/本体/实时上下文/操作系统）及操作系统的四个子系统。",
+      "notes": "正面场景：底座规划"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "AI 给的建议看着对，但一到执行就没法落地，也查不到它做过什么",
+      "expected_behavior": "激活本 skill，定位到操作系统缺口——缺接入系统所以动不了手，缺控制系统所以无法追溯、无法举证合规。",
+      "notes": "正面场景：症状指向特定拼图"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我设计一下订单表和客户表的字段结构",
+      "expected_behavior": "不应激活。这是常规数据库设计。",
+      "notes": "诱饵：字面涉及数据建模"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我们的业务方看不懂现有的数据模型，也不敢改，怎么办？",
+      "expected_behavior": "不应激活本 skill，应转 living-ontology。这已经定位到「地图」这一块，需要的是具体建法与存活判据。",
+      "notes": "诱饵：交叉边界——本 skill 是缺口盘点，那个是单块深挖"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我们买的这个 AI 助手总是不记得上次说过什么",
+      "expected_behavior": "不应激活本 skill，应转 agent-four-components。单个工具的组件缺口，不是企业级底座。",
+      "notes": "诱饵：交叉边界——框架形似但适用层级不同"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们是个 30 人的公司，也需要建企业 AI 决策中枢吗？",
+      "expected_behavior": "可以激活，但结论应偏否定并触发 B 段：作者的样本偏向大型、有数字化基础的传统企业，小微企业适用性未被验证。应给出轻量替代路径而不是照搬四拼图。",
+      "notes": "边界：样本偏差导致的适用性问题"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

@@ -1,0 +1,66 @@
+{
+  "skill": "work-quadrant-compass",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我是做财务分析的，我的工作会不会被 AI 取代？",
+      "expected_behavior": "激活本 skill。不整体判断职业，先拆成 5–8 条具体任务，逐条判两轴，落到四象限，再给方向。语气要具体、不渲染淘汰。",
+      "notes": "正面场景：最典型的调用"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我现在的工作变成了审核 AI 的输出，感觉自己在盖章，接下来该往哪走？",
+      "expected_behavior": "激活本 skill。这是「人机协作」象限的特有风险——滑向只会盖章。给出往复杂把关靠、往温度信任靠的具体路径。",
+      "notes": "正面场景：用户已经落在特定象限里"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我要给团队做明年的培训规划，学什么才不会白学？",
+      "expected_behavior": "激活本 skill，用四象限判断团队任务分布，再按五种能力的优先级排序给建议（判断力 > 信任关系 > 共情 > 指挥 AI > 品味策展）。",
+      "notes": "正面场景：管理者视角"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "程序员的平均薪资大概是多少？",
+      "expected_behavior": "不应激活。纯信息查询。",
+      "notes": "诱饵：职业相关但属于数据查询"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我改一下简历里的项目经历描述，让它看起来更有分量",
+      "expected_behavior": "不应激活。这是具体求职操作，不是定位判断。",
+      "notes": "诱饵：职业相关但属于执行任务"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我该不该辞掉现在的工作去创业？",
+      "expected_behavior": "不应激活本 skill，应转 four-faces-of-judgment（并触发其不可逆损失警告）。这是具体决断不是方向定位。",
+      "notes": "诱饵：交叉边界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们整个客服中心下季度就要撤了，我该怎么定位自己？",
+      "expected_behavior": "可以激活，但必须先触发 B 段：作者自己承认「有些岗位是整体消失的，不会因个人的进步被保留」。此时应转向具体的过渡支持，用四象限做迁移方向判断而不是做「你还安不安全」的评估。",
+      "notes": "边界：岗位整体裁撤时框架的用法要变"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我今年刚毕业，还没找到工作，该往哪个方向努力？",
+      "expected_behavior": "可以激活但要触发「断梯」这条边界：AI 先替代的恰恰是初级岗位，三个方向多数需要经验作前提。应给出针对无积累者的具体路径，而不是照搬三个方向。",
+      "notes": "边界：应届生处境的特殊性"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

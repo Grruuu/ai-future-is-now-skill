@@ -1,0 +1,59 @@
+{
+  "skill": "data-flywheel",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "大家都能买到同样的模型，那我们到底靠什么赢？",
+      "expected_behavior": "激活本 skill。先说明旧三源（黏性/品牌/技术）正在同时被削弱，再给出数据飞轮 + 组织代谢，并落到五步。",
+      "notes": "正面场景：护城河判断"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我们要不要一次性把 AI 铺到所有 30 个部门？",
+      "expected_behavior": "激活本 skill 的第四步：可以同时跑 3 个也可以跑 30 个，但每个小闭环必须真正跑通读取—判断—执行—记录—衡量五环节且必须真实。",
+      "notes": "正面场景：推进节奏"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我们几个 AI 试点各跑各的，怎么让它们产生复合价值？",
+      "expected_behavior": "激活本 skill 的第五步：把小闭环打通成大闭环，让一个环节的改进自动触发其他环节的进化。",
+      "notes": "正面场景：从局部到全局"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我们的推荐算法怎么用用户点击数据做在线学习？",
+      "expected_behavior": "不应激活。字面全是数据闭环词汇，但这是算法工程问题，不是组织级护城河判断。",
+      "notes": "诱饵：词汇高度重合的假阳性"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我们准备砍掉三层管理层级，该怎么排顺序？",
+      "expected_behavior": "不应激活本 skill，应转 sediment-before-flatten。真要动组织必须走那一个。",
+      "notes": "诱饵：交叉边界——本 skill 讲代谢是什么，那个讲代谢怎么安全地做"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "这个 AI 项目今年能带来多少收益？",
+      "expected_behavior": "不应激活本 skill，应转 earnings-call-test。",
+      "notes": "诱饵：交叉边界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们是做通用型分销的，数据和同行几乎没差别，飞轮对我们还有意义吗？",
+      "expected_behavior": "可以激活，但结论应偏保守并触发 B 段：飞轮能积累的差异极其有限，且它隐含「数据越用越有价值」的前提。应诚实指出适用性弱，而不是硬套五步。",
+      "notes": "边界：护城河论证的适用前提"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

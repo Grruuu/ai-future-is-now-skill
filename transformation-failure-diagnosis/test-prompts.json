@@ -1,0 +1,59 @@
+{
+  "skill": "transformation-failure-diagnosis",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "AI 搞了一年，钱花了不少，业务一点没变，问题到底出在哪？",
+      "expected_behavior": "激活本 skill，按三错因果链问三个事实问题（谁主导/需求怎么来的/买了什么），再判是否有口袋否决，并保留「技术边界」这个分支。",
+      "notes": "正面场景：典型的事后归因"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "每次问项目进展，回来的理由都是数据不够干净、流程比想象中复杂",
+      "expected_behavior": "激活本 skill 的口袋否决识别：逐条核对这些理由可不可以追责、有没有人留下书面拒绝、提出者在系统落地后会失去什么。",
+      "notes": "正面场景：口袋否决的教科书式措辞"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "这件事该让 CIO 牵头还是我自己来？",
+      "expected_behavior": "激活本 skill 的错误一部分：职能错配、权力越界、技术能力不足三层拆解，并给出 CAIO 汇报线直通 CEO 的方案。",
+      "notes": "正面场景：责任分配决策"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我们要选向量数据库，Milvus 和 pgvector 哪个更适合？",
+      "expected_behavior": "不应激活。这是技术选型。",
+      "notes": "诱饵：AI 项目相关但属于工程决策"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "这个 AI 项目对财报有什么影响？值不值得做？",
+      "expected_behavior": "不应激活本 skill，应转 earnings-call-test。价值筛选不是受阻归因。",
+      "notes": "诱饵：交叉边界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "项目刚立项两周，我想提前准备一下可能的风险",
+      "expected_behavior": "不应激活。还没有受阻迹象，过早归因会制造不信任。",
+      "notes": "诱饵：时间点不对"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们试了三次智能客服都失败了，是不是我们组织有问题？",
+      "expected_behavior": "可以激活，但必须走到步骤 3 的分支判断：如果三次失败集中在同一类技术能力上（而非同一批人身上），那是能力边界不是组织问题，此时应停止往组织归因。",
+      "notes": "边界：对抗本框架自身的不可证伪倾向"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

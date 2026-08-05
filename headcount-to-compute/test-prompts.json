@@ -1,0 +1,59 @@
+{
+  "skill": "headcount-to-compute",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们人数在降，算力账单却在涨，董事会问这钱值不值，我该怎么答？",
+      "expected_behavior": "激活本 skill。把算力单列为独立成本科目算 ROI，给出三个董事会指标，并说明「人减少不等于业务收缩」。同时提醒 ROI 归因要说成「我们把多少归因于算力，依据是什么」而不是直接断言。",
+      "notes": "正面场景：核心问题"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "一个没有下属的人，凭什么拿得比管 20 个人的经理还多？",
+      "expected_behavior": "激活本 skill 的薪酬三支柱：底薪锚定业务重要性而非下属人数。并提示改薪酬前须做劳动法与合规审查。",
+      "notes": "正面场景：制度冲突"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "这个季度是再招两个人，还是把预算给现有的人加算力？",
+      "expected_behavior": "激活本 skill 的计价逻辑，同时强调算力预算「越明智越好，不是越多越好」。",
+      "notes": "正面场景：扩招决策"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我看看这个月的云账单为什么比上个月涨了 30%",
+      "expected_behavior": "不应激活。这是财务/成本分析，不是组织计价体系改造。",
+      "notes": "诱饵：算力成本词汇但属于账单排查"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "模型降价了，明年整体 AI 预算该怎么编？",
+      "expected_behavior": "不应激活本 skill，应转 token-cheap-system-valuable。",
+      "notes": "诱饵：交叉边界，两者最易混淆"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "怎么判断谁适合当 DRI？",
+      "expected_behavior": "不应激活本 skill，应转 dri-identify-empower。本 skill 的前提是组织里已经有 DRI。",
+      "notes": "诱饵：交叉边界"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们还是传统的部门制，没有 DRI，能不能先把薪酬改成按业务重要性付钱？",
+      "expected_behavior": "可以激活但结论应偏谨慎：作者自己说这套薪酬体系在传统组织里很难运作，只有在 DRI 组织中才逻辑自洽。应先建立 DRI 结构，否则会造成计价对象缺失。",
+      "notes": "边界：制度的前置条件"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

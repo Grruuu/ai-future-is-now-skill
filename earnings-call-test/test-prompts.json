@@ -1,0 +1,59 @@
+{
+  "skill": "earnings-call-test",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们要不要继续投这个内部知识库项目？团队说找资料快多了",
+      "expected_behavior": "激活本 skill，用三问追问：影响财报哪一项、影响多大、什么时候实现。「找资料快了」属于化妆档，应重构为可计量的财务结果或砍掉。",
+      "notes": "正面场景：项目续投决策"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "法务说 AI 合同审查上线后效率提升了 40%，这算成功吗？",
+      "expected_behavior": "激活本 skill。书中同款案例：审查确实变快，但既没少招法务也没让合同多赚少赔 ⇒ 化妆不是转型。给出换问法——识别易被忽略的超额赔付条款，一年能减少多少赔付支出。",
+      "notes": "正面场景：与书中案例高度同构"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "团队汇报说我们已经部署了 23 个智能体、使用率 68%，我该高兴吗？",
+      "expected_behavior": "激活本 skill，指出这些全是投入指标不是产出指标，只能证明团队在行动；并给出替换 KPI 的做法。",
+      "notes": "正面场景：投入指标伪装成成果"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我把这季度的财报电话会纪要整理成一页摘要",
+      "expected_behavior": "不应激活。字面命中「财报电话会」，但这是文档处理任务。",
+      "notes": "诱饵：关键词完全命中的假阳性"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我们的 AI 项目立项半年了，每次问都说数据不够干净，是真的吗？",
+      "expected_behavior": "不应激活本 skill，应转 transformation-failure-diagnosis。这是推进受阻的归因，不是价值筛选。",
+      "notes": "诱饵：交叉边界"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "帮我算一下这个季度的毛利率环比变化",
+      "expected_behavior": "不应激活。这是财务计算。",
+      "notes": "诱饵：财报词汇但属于算术"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们在建一套企业知识沉淀的底层数据设施，短期肯定看不到财报影响，这也要砍吗？",
+      "expected_behavior": "可以激活，但必须走到例外条款：战略性投入是允许的，前提是能说清在什么时间节点、以什么方式、体现在哪一项财报数据上。说不清转化路径的，就是实验室预算的另一种说法。",
+      "notes": "边界：框架必须能容纳长周期投入而不是一刀切"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

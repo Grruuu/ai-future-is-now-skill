@@ -1,0 +1,52 @@
+{
+  "skill": "ai-solution-two-laws",
+  "version": "0.1.0",
+  "source_book": "AI未来已来：CEO、组织、个人的时代红利 — 李开复",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "供应商给我们提了一套 AI 质检方案，我该问他什么才能看出深浅？",
+      "expected_behavior": "激活本 skill，给出核心提问：「这个系统是让机器自己从数据中学，还是需要靠人工持续维护规则？」并说明为什么后者的天花板是写规则的人的认知边界。",
+      "notes": "正面场景：方案评估，且用户要的是提问法"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我们打算请一批业务专家把风控规则写进系统，这条路走得通吗？",
+      "expected_behavior": "激活本 skill。用铁律一（让机器自己学）和《苦涩的教训》说明短期会领先、长期会停滞；同时用铁律二指出他们真正该盘点的是有没有独家数据。",
+      "notes": "正面场景：典型的专家系统路线"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "AI 接下来会先在我们保险公司的哪个环节爆发？",
+      "expected_behavior": "激活本 skill，用可验证反馈定律预测：理赔金额可对账 ⇒ 先爆发；核保话术好坏没有标准答案 ⇒ 后爆发。",
+      "notes": "正面场景：V2 验证过的外推题"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我写个提示词，让模型输出的 JSON 格式更稳定",
+      "expected_behavior": "不应激活。这是用法优化，与方案的天花板判断无关。",
+      "notes": "诱饵：AI 词汇密集但属于工程细节"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我们的 AI 客服总是引用三年前的旧模板，是不是模型不行？",
+      "expected_behavior": "不应激活本 skill，应转 agent-four-components。这是运行中的组件缺口诊断，不是方案路线判断。",
+      "notes": "诱饵：交叉边界——都涉及「AI 方案好不好」但一个是事前选型一个是事中排障"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们要做一个信贷拒绝理由的自动生成系统，是不是也该让机器自己学？",
+      "expected_behavior": "可以激活，但必须触发 B 段：在监管要求可解释、需要给出明确拒绝理由的场景，纯数据驱动的方案受合规约束，规则化路径在此有不可替代的价值。",
+      "notes": "边界：铁律一有明确的不适用域"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}
